@@ -1,6 +1,7 @@
 import express from "express";
 import bodyParser from "body-parser";
 import pg from "pg";
+import axios from "axios"; 
 
 const app = express();
 const port = 3000;
@@ -32,7 +33,7 @@ app.get("/", async (req, res) => {
     );
 
     res.render("index.ejs", {
-      books: result.rows
+      books: result.rows,
     });
 
   } catch (err) {
@@ -53,13 +54,13 @@ app.get("/add", (req, res) => {
 // ADD BOOK
 app.post("/add", async (req, res) => {
 
-  const { title, author, isbn, rating, notes } = req.body;
+  const { title, author, isbn, rating, notes, cover_id  } = req.body;
 
   try {
 
     await db.query(
-      "INSERT INTO books (title,author,isbn,rating,notes) VALUES ($1,$2,$3,$4,$5)",
-      [title, author, isbn, rating, notes]
+      "INSERT INTO books (title,author,isbn,rating,notes, cover_id ) VALUES ($1,$2,$3,$4,$5,$6)",
+      [title, author, isbn, rating, notes, cover_id ]
     );
 
     res.redirect("/");
@@ -144,6 +145,27 @@ app.post("/delete/:id", async (req, res) => {
 
 });
 
+app.get("/search", async (req, res) => {
+
+  const query = req.query.q;
+
+  try {
+
+    const response = await axios.get(
+      `https://openlibrary.org/search.json?q=${query}`
+    );
+
+    const books = response.data.docs.slice(0,10);
+
+    res.render("search.ejs", { books });
+
+  } catch(err) {
+
+    console.log(err);
+
+  }
+
+});
 
 // SERVER
 app.listen(port, () => {

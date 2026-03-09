@@ -21,6 +21,21 @@
 
 </header>
 
+<form action="/search" method="GET" class="search-bar">
+
+<input
+type="text"
+name="q"
+placeholder="Search for books..."
+required
+>
+
+<button type="submit">
+Search
+</button>
+
+</form>
+
 <div class="book-grid">
 
 <% books.forEach(book => { %>
@@ -30,6 +45,10 @@
 <img
 src="https://covers.openlibrary.org/b/isbn/<%= book.isbn %>-M.jpg"
 alt="Book Cover"
+/>
+
+<img
+src="https://covers.openlibrary.org/b/id/<%= book.cover_id %>-M.jpg"
 />
 
 <h2><%= book.title %></h2>
