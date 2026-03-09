@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Add Book</title>
+
+<link rel="stylesheet" href="/styles.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+<h1>Add New Book</h1>
+
+<a class="btn" href="/">Back</a>
+
+</header>
+
+<div class="form-card">
+
+<form action="/add" method="POST">
+
+<label>Book Title</label>
+<input type="text" name="title" required>
+
+<label>Author</label>
+<input type="text" name="author">
+
+<label>ISBN</label>
+<input type="text" name="isbn">
+
+<label>Rating</label>
+<input type="number" name="rating" min="1" max="10">
+
+<label>Notes</label>
+<textarea name="notes"></textarea>
+
+<button class="btn submit">
+Add Book
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>
